@@ -77,6 +77,11 @@ def main():
         st.header("🔍 Pesquisa e Filtro Geral de Raças")
         col_busca, col_filtro = st.columns(2)
 
+        busca = col_busca.text_input("Buscar raça por nome")
+        tipo_selecionado = col_filtro.selectbox(
+            "Filtrar por Tipo de Pelo",
+            ["Todos"] + listar_tipos_pelo(racas)
+
         nomes_racas = [r["raca"] for r in racas]
         nomes_racas.sort()
 
