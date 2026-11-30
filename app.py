@@ -170,7 +170,7 @@ def main():
             st.warning("⚠️ Nenhum resultado encontrado para os critérios informados.")
         else:
             st.success(f"Raças encontradas: {qtd_encontradas}")
-            st.dataframe(montar_tabela(encontradas), use_container_width=True)
+            st.dataframe(montar_tabela(encontradas), use_container_width=True, hide_index=True)
 
         st.markdown("---")
 
