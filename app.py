@@ -10,44 +10,35 @@ def montar_tabela(racas):
         raca_exibicao = raca.copy()
         raca_exibicao["treinabilidade"] = "⭐" * raca_exibicao["treinabilidade"]
         linha = {
-            "Raça": raca["raca"],
-            "Tipo de Pelo": raca["tipo_pelo"],
-            "Comprimento": raca["comprimento_pelo"],
-            "Nível de Energia": raca["energia"],
-            "Faixa de Energia": dados.classificar_energia(raca["energia"]),
+            "Raça": raca_exibicao["raca"],
+            "Tipo de Pelo": raca_exibicao["tipo_pelo"],
+            "Comprimento": raca_exibicao["comprimento_pelo"],
+            "Nível de Energia": raca_exibicao["energia"],
+            "Faixa de Energia": dados.classificar_energia(raca_exibicao["energia"]),
             "Treinabilidade": raca_exibicao["treinabilidade"],
-            "Popularidade (2020)": raca["popularidade"]
+            "Popularidade (2020)": raca_exibicao["popularidade"]
         }
         tabela.append(linha)
     return tabela
 
 def buscar_por_nome(racas, busca):
     """Devolve apenas as raças cujo nome contém o texto buscado (case-insensitive)."""
-    encontradas = []
-    for raca in racas:
-        if busca.lower().strip() in raca["raca"].lower().strip():
-            encontradas.append(raca)
-    return encontradas
+    termo = busca.lower().strip()
+    return [raca for raca in racas if termo in raca["raca"].lower().strip()]
 
 def listar_tipos_pelo(racas):
     """Devolve os tipos de pelo únicos, em ordem alfabética."""
-    tipos = []
+    tipos = set()
     for raca in racas:
-        if raca["tipo_pelo"] and raca["tipo_pelo"] not in tipos:
-            tipos.append(raca["tipo_pelo"])
-    tipos.sort()
-    return tipos
+        if raca["tipo_pelo"]: 
+            tipos.add(raca["tipo_pelo"])
+    return sorted(tipos)
 
 def filtrar_por_tipo_pelo(racas, tipo_pelo):
     """Filtra as raças pelo tipo de pelo selecionado."""
     if tipo_pelo == "Todos":
         return racas
-    
-    resultado = []
-    for raca in racas:
-        if raca["tipo_pelo"] == tipo_pelo:
-            resultado.append(raca)
-    return resultado
+    return [racas for raca in racas if raca["tipo_pelo"] == tipo_pelo]
 
 def main():
     st.set_page_config(page_title="Dashboard de Raças de Cães", page_icon="🐶", layout="wide")
@@ -58,6 +49,8 @@ def main():
     if not racas:
         st.error("Não foi possível carregar as raças. Verifique o arquivo racas-de-caes.csv.")
         st.stop()
+
+    nomes_racas = sorted([r["raca"] for r in racas])
 
     aba_catalogo, aba_comparador, aba_favoritos = st.tabs(
         ["🐶 Catálogo", "⚖️ Comparador", "⭐ Favoritos"]
