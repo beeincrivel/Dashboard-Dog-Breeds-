@@ -63,15 +63,12 @@ def main():
         col1.metric("Total de Raças", qtd_racas)
 
         energia_media = dados.calcular_energia_media(racas)
-        col2.metric("Energia Média Geral", f"{energia_media:.1f} / 5")
-
         menor_energia, maior_energia = dados.obter_extremos_energia(racas)
-
-        st.caption(
-            f"Faixa de energia das raças: {menor_energia} a {maior_energia} / 5"
-        )
+        col2.metric("Energia Média Geral", f"{energia_media:.1f} / 5")
+        col2.caption(f"Faixa de energia das raças: {menor_energia} a {maior_energia} / 5")
 
         mais_popular = dados.encontrar_mais_popular(racas)
+
         if mais_popular:
             col3.metric("Raça Mais Popular (2020)", mais_popular["raca"])
             col3.caption(f"Ranking #{mais_popular['popularidade']}")
