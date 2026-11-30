@@ -74,10 +74,8 @@ def main():
             col3.caption(f"Ranking #{mais_popular['popularidade']}")
 
         st.markdown("---")
-
-    with aba_comparador:
-        st.header("⚖️ Comparador de Raças Lado a Lado")
-        st.markdown("Selecione duas raças para comparar as suas características principais em formato de tabela:")
+        st.header("🔍 Pesquisa e Filtro Geral de Raças")
+        col_busca, col_filtro = st.columns(2)
 
         nomes_racas = [r["raca"] for r in racas]
         nomes_racas.sort()
@@ -130,7 +128,7 @@ def main():
                 st.dataframe(tabela_comparacao, use_container_width=True, hide_index=True)
 
         st.markdown("---")
-
+    
     with aba_catalogo:
         st.header("🔍 Pesquisa e Filtro Geral de Raças")
         col_busca, col_filtro = st.columns(2)
