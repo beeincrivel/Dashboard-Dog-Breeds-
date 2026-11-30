@@ -81,6 +81,11 @@ def main():
         tipo_selecionado = col_filtro.selectbox(
             "Filtrar por Tipo de Pelo",
             ["Todos"] + listar_tipos_pelo(racas)
+        )
+        ordenacao = st.selectbox(
+            "Ordenar resultados por",
+            ["Popularidade (2020)", "Nome (A-Z)"]
+        )
 
         nomes_racas = [r["raca"] for r in racas]
         nomes_racas.sort()
