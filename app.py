@@ -123,15 +123,14 @@ def main():
                 opcoes_segunda_raca = [nome for nome in nomes_racas if nome != raca_1_nome]
                 raca_2_nome = col_comp2.selectbox("Escolha a 2ª Raça para Comparar", opcoes_segunda_raca)
 
-
             info_raca1 = next((r for r in racas if r["raca"] == raca_1_nome), None)
             info_raca2 = next((r for r in racas if r["raca"] == raca_2_nome), None)
 
             if info_raca1 and info_raca2:
-                # Montar uma tabela dedicada para a comparação
-                tabela_comparacao = [
-                    {
-                        "Característica / Atributo": "Raça",
+                obj_raca1 = dados.RacaCao(info_raca1)
+                obj_raca2 = dados.RacaCao(info_raca2)
+                        
+                "Característica / Atributo": "Raça",
                         f"{info_raca1['raca']}": info_raca1['raca'],
                         f"{info_raca2['raca']}": info_raca2['raca']
                     },
