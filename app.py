@@ -111,6 +111,8 @@ def main():
             st.success(f"Raças encontradas: {qtd_encontradas}")
             st.dataframe(montar_tabela(encontradas), use_container_width=True, hide_index=True)
 
+            st.markdown("---")
+
 
 
             info_raca1 = next((r for r in racas if r["raca"] == raca_1_nome), None)
