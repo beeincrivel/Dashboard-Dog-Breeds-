@@ -90,11 +90,10 @@ def main():
         racas_filtradas = filtrar_por_tipo_pelo(racas, tipo_selecionado)
         encontradas = buscar_por_nome(racas_filtradas, busca)
 
-        if len(nomes_racas) >= 2:
-            col_comp1, col_comp2 = st.columns(2)
-            raca_1_nome = col_comp1.selectbox("Escolha a 1ª Raça para Comparar", nomes_racas, index=0)
-            opcoes_segunda_raca = [nome for nome in nomes_racas if nome != raca_1_nome]
-            raca_2_nome = col_comp2.selectbox("Escolha a 2ª Raça para Comparar", opcoes_segunda_raca)
+        if ordenacao == "Nome (A-Z)":
+            encontradas = sorted(
+                encontradas,
+                key=lambda raca: raca["raca"].lower()
 
 
             info_raca1 = next((r for r in racas if r["raca"] == raca_1_nome), None)
