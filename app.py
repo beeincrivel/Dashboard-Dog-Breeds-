@@ -87,8 +87,8 @@ def main():
             ["Popularidade (2020)", "Nome (A-Z)"]
         )
 
-        nomes_racas = [r["raca"] for r in racas]
-        nomes_racas.sort()
+        racas_filtradas = filtrar_por_tipo_pelo(racas, tipo_selecionado)
+        encontradas = buscar_por_nome(racas_filtradas, busca)
 
         if len(nomes_racas) >= 2:
             col_comp1, col_comp2 = st.columns(2)
