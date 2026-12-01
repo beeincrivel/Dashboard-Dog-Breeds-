@@ -113,6 +113,11 @@ def main():
 
             st.markdown("---")
 
+        with aba_comparador:
+            st.header("⚖️ Comparador de Raças Lado a Lado")
+            st.markdown("Selecione duas raças para comparar as suas características principais em formato de tabela:")
+
+
 
 
             info_raca1 = next((r for r in racas if r["raca"] == raca_1_nome), None)
