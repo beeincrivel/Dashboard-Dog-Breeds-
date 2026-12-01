@@ -136,33 +136,33 @@ def main():
                 tabela_comparacao = [
                     {
                         "Característica / Atributo": "Raça",
-                        f"{info_raca1['raca']}": info_raca1['raca'],
-                        f"{info_raca2['raca']}": info_raca2['raca']
+                        f"{obj_raca1.raca}": obj_raca1.raca,
+                        f"{obj_raca2.raca}": obj_raca2.raca
                     },
                     {
                         "Característica / Atributo": "Tipo de Pelo",
-                        f"{info_raca1['raca']}": info_raca1['tipo_pelo'],
-                        f"{info_raca2['raca']}": info_raca2['tipo_pelo']
+                        f"{obj_raca1.raca}": obj_raca1.tipo_pelo,
+                        f"{obj_raca2.raca}": obj_raca2.tipo_pelo
                     },
                     {
                         "Característica / Atributo": "Comprimento do Pelo",
-                        f"{info_raca1['raca']}": info_raca1['comprimento_pelo'],
-                        f"{info_raca2['raca']}": info_raca2['comprimento_pelo']
+                        f"{obj_raca1.raca}": obj_raca1.comprimento_pelo,
+                        f"{obj_raca2.raca}": obj_raca2.comprimento_pelo
                     },
                     {
                         "Característica / Atributo": "Nível de Energia (1 a 5)",
-                        f"{info_raca1['raca']}": f"{info_raca1['energia']} / 5 ({dados.classificar_energia(info_raca1['energia'])})",
-                        f"{info_raca2['raca']}": f"{info_raca2['energia']} / 5 ({dados.classificar_energia(info_raca2['energia'])})"
+                        f"{obj_raca1.raca}": f"{obj_raca1.energia} / 5 ({obj_raca1.faixa_energia()})",
+                        f"{obj_raca2.raca}": f"{obj_raca2.energia} / 5 ({obj_raca2.faixa_energia()})"
                     },
                     {
                         "Característica / Atributo": "Treinabilidade",
-                        f"{info_raca1['raca']}": "⭐" * info_raca1['treinabilidade'],
-                        f"{info_raca2['raca']}": "⭐" * info_raca2['treinabilidade']
+                        f"{obj_raca1.raca}": "⭐" * obj_raca1.treinabilidade,
+                        f"{obj_raca2.raca}": "⭐" * obj_raca2.treinabilidade
                     },
                     {
                         "Característica / Atributo": "Popularidade (2020)",
-                        f"{info_raca1['raca']}": f"#{info_raca1['popularidade']}" if info_raca1['popularidade'] > 0 else "N/A",
-                        f"{info_raca2['raca']}": f"#{info_raca2['popularidade']}" if info_raca2['popularidade'] > 0 else "N/A"
+                        f"{obj_raca1.raca}": f"#{obj_raca1.popularidade}" if obj_raca1.popularidade > 0 else "N/A",
+                        f"{obj_raca2.raca}": f"#{obj_raca2.popularidade}" if obj_raca2.popularidade > 0 else "N/A"
                     }
                 ]
 
