@@ -94,6 +94,15 @@ def main():
             encontradas = sorted(
                 encontradas,
                 key=lambda raca: raca["raca"].lower()
+            )
+        else:
+            encontradas = sorted(
+                encontradas,
+                key=lambda raca: (
+                    raca["popularidade"] <= 0,
+                    raca["popularidade"]
+                )
+            )
 
 
             info_raca1 = next((r for r in racas if r["raca"] == raca_1_nome), None)
