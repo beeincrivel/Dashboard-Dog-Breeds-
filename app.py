@@ -129,8 +129,13 @@ def main():
             if info_raca1 and info_raca2:
                 obj_raca1 = dados.RacaCao(info_raca1)
                 obj_raca2 = dados.RacaCao(info_raca2)
-                        
-                "Característica / Atributo": "Raça",
+
+                st.caption(f"Resumo 1: {obj_raca1} — {obj_raca1.resumo_comparacao()}")
+                st.caption(f"Resumo 2: {obj_raca2} — {obj_raca2.resumo_comparacao()}")
+
+                tabela_comparacao = [
+                    {
+                        "Característica / Atributo": "Raça",
                         f"{info_raca1['raca']}": info_raca1['raca'],
                         f"{info_raca2['raca']}": info_raca2['raca']
                     },
