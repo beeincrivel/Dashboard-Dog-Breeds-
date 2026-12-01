@@ -170,41 +170,6 @@ def main():
 
         st.markdown("---")
     
-    with aba_catalogo:
-        st.header("🔍 Pesquisa e Filtro Geral de Raças")
-        col_busca, col_filtro = st.columns(2)
-
-        busca = col_busca.text_input("Buscar raça por nome")
-        tipo_selecionado = col_filtro.selectbox("Filtrar por Tipo de Pelo", ["Todos"] + listar_tipos_pelo(racas))
-        ordenacao = st.selectbox(
-            "Ordenar resultados por",
-            ["Popularidade (2020)", "Nome (A-Z)"]
-        )
-        racas_filtradas = filtrar_por_tipo_pelo(racas, tipo_selecionado)
-        encontradas = buscar_por_nome(racas_filtradas, busca)
-        if ordenacao == "Nome (A-Z)":
-            encontradas = sorted(
-                encontradas,
-                key=lambda raca: raca["raca"].lower()
-            )
-        else:
-            encontradas = sorted(
-                encontradas,
-                key=lambda raca: (
-                    raca["popularidade"] <= 0,
-                    raca["popularidade"]
-                )
-            )
-
-        qtd_encontradas = len(encontradas)
-        if qtd_encontradas == 0:
-            st.warning("⚠️ Nenhum resultado encontrado para os critérios informados.")
-        else:
-            st.success(f"Raças encontradas: {qtd_encontradas}")
-            st.dataframe(montar_tabela(encontradas), use_container_width=True, hide_index=True)
-
-        st.markdown("---")
-
     with aba_favoritos:
         st.header("⭐ Minhas Raças Favoritas")
 
@@ -232,6 +197,7 @@ def main():
                 hide_index=True,
                 use_container_width=True
             )
+            
             tipos_pendentes = dados.tipos_pelo_sem_favoritos(racas, favoritos)
 
             with st.expander(
