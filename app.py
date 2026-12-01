@@ -104,6 +104,14 @@ def main():
                 )
             )
 
+        qtd_encontradas = len(encontradas)
+        if qtd_encontradas == 0:
+            st.warning("⚠️ Nenhum resultado encontrado para os critérios informados.")
+        else:
+            st.success(f"Raças encontradas: {qtd_encontradas}")
+            st.dataframe(montar_tabela(encontradas), use_container_width=True, hide_index=True)
+
+
 
             info_raca1 = next((r for r in racas if r["raca"] == raca_1_nome), None)
             info_raca2 = next((r for r in racas if r["raca"] == raca_2_nome), None)
