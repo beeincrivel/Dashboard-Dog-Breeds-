@@ -225,7 +225,7 @@ def main():
             status = st.selectbox(
                 "Status",
                 opcoes_status,
-                index=opcoes_status.index(favorito["status"]),
+                index=indice_status,
                 key=f"status_{nome_edicao}"
             )
 
