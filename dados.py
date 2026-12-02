@@ -219,17 +219,16 @@ def remover_favorito(nome):
     return True
 
 def tipos_pelo_sem_favoritos(racas, favoritos):
-    """Identifica tipos de pelo ainda não representados nos favoritos."""
+    """Identifica tipos de pelo ainda não representados nos favoritos usando sets."""
     todos = set()
     favoritados = set()
 
     for raca in racas:
-        tipo = raca["tipo_pelo"]
-
+        tipo = _obter_campo(raca, "tipo_pelo", "")
+         nome = _obter_campo(raca, "raca", "")
         if tipo:
             todos.add(tipo)
-
-            if raca["raca"] in favoritos:
+            if nome in favoritos:
                 favoritados.add(tipo)
 
     return todos - favoritados
