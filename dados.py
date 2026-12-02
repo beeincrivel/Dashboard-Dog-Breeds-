@@ -113,7 +113,7 @@ def calcular_energia_media(racas):
 
 def encontrar_mais_popular(racas):
     """Encontra a raça com menor número de ranking de popularidade (mais bem colocada)."""
-    validas = [r for r in racas if r["popularidade"] > 0]
+    validas = [r for r in racas if _obter_campo(r, "popularidade", 0) > 0]
     if not validas:
         return None
     
