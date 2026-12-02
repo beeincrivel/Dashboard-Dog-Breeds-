@@ -78,6 +78,22 @@ def converter_inteiro(valor):
     except (ValueError, TypeError):
         return 0
 
+def preparar_racas(linhas):
+    """Converte os campos numéricos das raças lidas do CSV."""
+    racas = []
+    for linha in linhas:
+        raca = {
+            "raca": linha.get("raca", ""),
+            "tipo_pelo": linha.get("tipo_pelo", ""),
+            "comprimento_pelo": linha.get("comprimento_pelo", ""),
+            "energia": converter_inteiro(linha.get("energia", 0)),
+            "treinabilidade": converter_inteiro(linha.get("treinabilidade", 0)),
+            "popularidade": converter_inteiro(linha.get("popularidade_2020", 0)),
+            "link": linha.get("link", "")
+        }
+        racas.append(raca)
+    return racas
+
 
 def converter_inteiro(valor):
     """Converte texto numérico para inteiro de forma segura."""
