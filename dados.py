@@ -71,6 +71,13 @@ def ler_racas():
 
     return racas
 
+def converter_inteiro(valor):
+    """Converte texto numérico para inteiro de forma segura."""
+    try:
+        return int(valor)
+    except (ValueError, TypeError):
+        return 0
+
 
 def converter_inteiro(valor):
     """Converte texto numérico para inteiro de forma segura."""
