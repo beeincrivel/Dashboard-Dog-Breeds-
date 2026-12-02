@@ -149,6 +149,10 @@ return favoritos
 
 def salvar_favorito(raca):
     """Adiciona uma raça aos favoritos, evitando duplicações."""
+     nome_raca = _obter_campo(raca, "raca", "")
+     if not nome_raca:
+          return False
+          
     favoritos = carregar_favoritos()
 
     if raca["raca"] in favoritos:
