@@ -6,7 +6,7 @@ Dashboard interativo desenvolvido em Python com a biblioteca Streamlit para expl
 - Brenda
 - Danilo
 
-## 🚀 Funcionalidades da Aplicação
+## Funcionalidades da Aplicação
 
 1. **Métricas Gerais em Tempo Real:**
    * Total de raças cadastradas na base de dados.
@@ -20,9 +20,14 @@ Dashboard interativo desenvolvido em Python com a biblioteca Streamlit para expl
 3. **Comparador de Raças Lado a Lado:**
    * Ferramenta interativa que permite selecionar duas raças e comparar diretamente as suas características (tipo de pelo, comprimento, nível de energia, treinabilidade e popularidade) em formato de tabela lado a lado.
 
+4. **Gerenciamento de Favoritos:**
+   - Permite salvar raças favoritas em arquivo CSV sem duplicações.
+   - Padronização de acompanhamento com `status` (ex.: *"Quero conhecer"*) e `comentario`.
+
+
 ---
 
-## 📂 Estrutura do Projeto
+## Estrutura do Projeto
 * `app.py`: Código principal responsável pela interface gráfica, métricas, filtros e pela tabela comparativa no Streamlit.
 * `dados.py`: Módulo responsável pela leitura segura do ficheiro CSV, tratamento de dados, conversões e cálculos estatísticos.
 * `racas-de-caes.csv`: Base de dados oficial contendo as características das raças.
