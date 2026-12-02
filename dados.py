@@ -129,6 +129,7 @@ def encontrar_mais_popular(racas):
             mais_popular = raca
     return mais_popular
 
+
 def carregar_favoritos():
     """Lê os favoritos do CSV e devolve um dicionário."""
     favoritos = {}
@@ -136,21 +137,21 @@ def carregar_favoritos():
     if not CAMINHO_FAVORITOS.exists():
         return favoritos
 
-     try:
-         with open(CAMINHO_FAVORITOS, "r", encoding="utf-8", newline="") as arquivo:
-             leitor = csv.DictReader(arquivo)
-             for linha in leitor: 
-             nome = linha.get("raca", "").strip()
-             if nome:
-                  favoritos[nome] = {
-                       "raca": nome,
-                       "status": linha.get("status", "Quero conhecer"),
-                       "comentario": linha.get("comentario", "")
-                  }
-     except Exception:
-          return {}
+    try:
+        with open(CAMINHO_FAVORITOS, "r", encoding="utf-8", newline="") as arquivo:
+            leitor = csv.DictReader(arquivo)
+            for linha in leitor:
+                nome = linha.get("raca", "").strip()
+                if nome:
+                    favoritos[nome] = {
+                        "raca": nome,
+                        "status": linha.get("status", "Quero conhecer"),
+                        "comentario": linha.get("comentario", ""),
+                    }
+    except Exception:
+        return {}
 
-     return favoritos
+    return favoritos
 
 
 def salvar_favorito(raca):
