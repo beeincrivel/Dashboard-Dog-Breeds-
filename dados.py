@@ -57,20 +57,6 @@ def ler_racas():
 
     return racas
 
-    """Lê o CSV de raças de cães e devolve uma lista de dicionários."""
-    racas = []
-    try:
-        with open(CAMINHO_CAES, "r", encoding="utf-8") as ficheiro:
-            leitor = csv.DictReader(ficheiro)
-            for linha in leitor:
-                racas.append(linha)
-    except FileNotFoundError:
-        print("⚠️ O ficheiro racas-de-caes.csv não foi encontrado na pasta.")
-    except Exception as error:
-        print("⚠️ Ocorreu um erro na leitura do ficheiro:", error)
-
-    return racas
-
 def converter_inteiro(valor):
     """Converte texto numérico para inteiro de forma segura."""
     try:
@@ -93,32 +79,6 @@ def preparar_racas(linhas):
         }
         racas.append(raca)
     return racas
-
-
-def converter_inteiro(valor):
-    """Converte texto numérico para inteiro de forma segura."""
-    try:
-        return int(valor)
-    except (ValueError, TypeError):
-        return 0
-
-
-def preparar_racas(linhas):
-    """Converte os campos numéricos das raças lidas do CSV."""
-    racas = []
-    for linha in linhas:
-        raca = {
-            "raca": linha.get("raca", ""),
-            "tipo_pelo": linha.get("tipo_pelo", ""),
-            "comprimento_pelo": linha.get("comprimento_pelo", ""),
-            "energia": converter_inteiro(linha.get("energia", 0)),
-            "treinabilidade": converter_inteiro(linha.get("treinabilidade", 0)),
-            "popularidade": converter_inteiro(linha.get("popularidade_2020", 0)),
-            "link": linha.get("link", "")
-        }
-        racas.append(raca)
-    return racas
-
 
 def carregar_racas():
     """Lê o CSV e devolve a lista de raças tratadas e prontas para o app."""
@@ -135,13 +95,12 @@ def classificar_energia(energia):
         return "Alta (Energético)"
 
 def obter_extremos_energia(racas):
-    """Retorna a menor e a maior energia das raças."""
+    """Retorna uma tupla (menor e a maior) com os extremos de energia das raças."""
     if not racas:
         return 0, 0
 
-    energias = [raca["energia"] for raca in racas]
-
-    return min(energias), max(energias)
+     energias = [_obter_campo(raca, "energia", 0) for raca in racas]
+     return min(energias), max(energias)
 
 
 def calcular_energia_media(racas):
