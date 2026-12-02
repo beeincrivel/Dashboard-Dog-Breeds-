@@ -107,7 +107,7 @@ def calcular_energia_media(racas):
     """Calcula a média do nível de energia de todas as raças."""
     if not racas:
         return 0.0
-    soma = sum(raca["energia"] for raca in racas)
+    soma = sum(_obter_campo(raca, "energia", 0) for raca in racas)
     return soma / len(racas)
 
 
