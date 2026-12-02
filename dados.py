@@ -238,4 +238,4 @@ if __name__ == "__main__":
     lista_racas = carregar_racas()
     print(f"✅ {len(lista_racas)} raças de cães carregadas com sucesso!")
     if lista_racas:
-        print("Exemplo da primeira raça:", lista_racas[0])
+        print("Exemplo da primeira raça:", Racacao(lista_racas[0])
