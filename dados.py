@@ -33,6 +33,9 @@ class Racacao:
                f"Popularidade: {ranking}"
           )
 
+     def __str__(self):
+          return f"{self.raca} ({self.tipo_pelo}, energia {self.energia}/5)"
+
     """Lê o CSV de raças de cães e devolve uma lista de dicionários."""
     racas = []
     try:
