@@ -156,9 +156,9 @@ def carregar_favoritos():
 
 def salvar_favorito(raca):
     """Adiciona uma raça aos favoritos, evitando duplicações."""
-     nome_raca = _obter_campo(raca, "raca", "")
-     if not nome_raca:
-          return False
+    nome_raca = _obter_campo(raca, "raca", "")
+    if not nome_raca:
+        return False
           
     favoritos = carregar_favoritos()
 
@@ -225,6 +225,7 @@ def remover_favorito(nome):
     gravar_favoritos(favoritos)
     return True
 
+
 def tipos_pelo_sem_favoritos(racas, favoritos):
     """Identifica tipos de pelo ainda não representados nos favoritos usando sets."""
     todos = set()
@@ -232,13 +233,14 @@ def tipos_pelo_sem_favoritos(racas, favoritos):
 
     for raca in racas:
         tipo = _obter_campo(raca, "tipo_pelo", "")
-         nome = _obter_campo(raca, "raca", "")
+        nome = _obter_campo(raca, "raca", "")
         if tipo:
             todos.add(tipo)
             if nome in favoritos:
                 favoritados.add(tipo)
 
     return todos - favoritados
+     
 
 if __name__ == "__main__":
     # Teste isolado no terminal: execute 'python dados.py'
