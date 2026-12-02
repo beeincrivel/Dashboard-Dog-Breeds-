@@ -27,10 +27,19 @@ Dashboard interativo desenvolvido em Python com a biblioteca Streamlit para expl
 
 ---
 
+Na entrega **M3**, o módulo de dados foi refatorado para **Programação Orientada a Objetos (POO)** mantendo compatibilidade com estruturas em dicionário:
+
+- **Classe `RacaCao`:** encapsula os atributos e comportamentos de cada raça (`__init__`, `__str__` e `resumo_comparacao`).
+- **Acesso Unificado (`_obter_campo`):** abstrai a leitura de atributos e chaves para que as funções analíticas funcionem tanto com objetos `RacaCao` quanto com dicionários (`dict`).
+- **Normalização e Tratamento Seguro:** conversão protegida de valores numéricos (`converter_inteiro`) e leitura segura dos arquivos CSV com valores padrão para campos ausentes.
+
+---
+
 ## Estrutura do Projeto
 * `app.py`: Código principal responsável pela interface gráfica, métricas, filtros e pela tabela comparativa no Streamlit.
 * `dados.py`: Módulo responsável pela leitura segura do ficheiro CSV, tratamento de dados, conversões e cálculos estatísticos.
 * `racas-de-caes.csv`: Base de dados oficial contendo as características das raças.
+* `favoritos.csv`: Arquivo CSV utilizado para armazenar as raças favoritadas, status e comentários.
 
 ---
 
