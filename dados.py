@@ -42,6 +42,21 @@ def _obter_campo(raca, chave, padrao=None):
         return getattr(raca, chave, padrao)
     return raca.get(chave, padrao)
 
+def ler_racas():
+    """Lê o CSV de raças de cães e devolve uma lista de dicionários."""
+    racas = []
+    try:
+        with open(CAMINHO_CAES, "r", encoding="utf-8") as ficheiro:
+            leitor = csv.DictReader(ficheiro)
+            for linha in leitor:
+                racas.append(linha)
+    except FileNotFoundError:
+        print("⚠️ O ficheiro racas-de-caes.csv não foi encontrado na pasta.")
+    except Exception as error:
+        print("⚠️ Ocorreu um erro na leitura do ficheiro:", error)
+
+    return racas
+
     """Lê o CSV de raças de cães e devolve uma lista de dicionários."""
     racas = []
     try:
