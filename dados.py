@@ -10,7 +10,9 @@ CAMINHO_FAVORITOS = PASTA / "favoritos.csv"
 CAMPOS_FAVORITOS = ["raca", "status", "comentario"]
 
 
-def ler_racas():
+class Racacao: 
+     """Representa uma raça de cão e seus atributos principais."""
+
     """Lê o CSV de raças de cães e devolve uma lista de dicionários."""
     racas = []
     try:
