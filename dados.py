@@ -10,7 +10,7 @@ CAMINHO_FAVORITOS = PASTA / "favoritos.csv"
 CAMPOS_FAVORITOS = ["raca", "status", "comentario"]
 
 
-class Racacao: 
+class RacaCao: 
      """Representa uma raça de cão e seus atributos principais."""
      
      def __init__(self, dados_raca):
@@ -35,12 +35,14 @@ class Racacao:
 
      def __str__(self):
           return f"{self.raca} ({self.tipo_pelo}, energia {self.energia}/5)"
+          
 
 def _obter_campo(raca, chave, padrao=None):
     """Lê um campo de um dicionário ou de um objeto RacaCao."""
     if isinstance(raca, RacaCao):
         return getattr(raca, chave, padrao)
     return raca.get(chave, padrao)
+     
 
 def ler_racas():
     """Lê o CSV de raças de cães e devolve uma lista de dicionários."""
@@ -57,12 +59,14 @@ def ler_racas():
 
     return racas
 
+
 def converter_inteiro(valor):
     """Converte texto numérico para inteiro de forma segura."""
     try:
         return int(valor)
     except (ValueError, TypeError):
         return 0
+         
 
 def preparar_racas(linhas):
     """Converte os campos numéricos das raças lidas do CSV."""
@@ -79,6 +83,7 @@ def preparar_racas(linhas):
         }
         racas.append(raca)
     return racas
+     
 
 def carregar_racas():
     """Lê o CSV e devolve a lista de raças tratadas e prontas para o app."""
@@ -93,6 +98,7 @@ def classificar_energia(energia):
         return "Média (Moderado)"
     else:
         return "Alta (Energético)"
+
 
 def obter_extremos_energia(racas):
     """Retorna uma tupla (menor e a maior) com os extremos de energia das raças."""
@@ -130,10 +136,10 @@ def carregar_favoritos():
     if not CAMINHO_FAVORITOS.exists():
         return favoritos
 
-try:
-    with open(CAMINHO_FAVORITOS, "r", encoding="utf-8", newline="") as arquivo:
-        leitor = csv.DictReader(arquivo)
-        for linha in leitor: 
+     try:
+         with open(CAMINHO_FAVORITOS, "r", encoding="utf-8", newline="") as arquivo:
+             leitor = csv.DictReader(arquivo)
+             for linha in leitor: 
              nome = linha.get("raca", "").strip()
              if nome:
                   favoritos[nome] = {
@@ -141,10 +147,10 @@ try:
                        "status": linha.get("status", "Quero conhecer"),
                        "comentario": linha.get("comentario", "")
                   }
-except Exception:
-     return {}
+     except Exception:
+          return {}
 
-return favoritos
+     return favoritos
 
 
 def salvar_favorito(raca):
@@ -238,4 +244,4 @@ if __name__ == "__main__":
     lista_racas = carregar_racas()
     print(f"✅ {len(lista_racas)} raças de cães carregadas com sucesso!")
     if lista_racas:
-        print("Exemplo da primeira raça:", Racacao(lista_racas[0])
+        print("Exemplo da primeira raça:", RacaCao(lista_racas[0]))
