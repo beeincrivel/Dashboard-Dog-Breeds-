@@ -104,7 +104,7 @@ def obter_extremos_energia(racas):
     """Retorna uma tupla (menor e a maior) com os extremos de energia das raças."""
     if not racas:
         return 0, 0
-
+         
      energias = [_obter_campo(raca, "energia", 0) for raca in racas]
      return min(energias), max(energias)
 
