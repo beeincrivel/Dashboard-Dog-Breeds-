@@ -12,6 +12,15 @@ CAMPOS_FAVORITOS = ["raca", "status", "comentario"]
 
 class Racacao: 
      """Representa uma raça de cão e seus atributos principais."""
+     
+     def __init__(self, dados_raca):
+        self.raca = dados_raca.get("raca", "")
+        self.tipo_pelo = dados_raca.get("tipo_pelo", "")
+        self.comprimento_pelo = dados_raca.get("comprimento_pelo", "")
+        self.energia = dados_raca.get("energia", 0)
+        self.treinabilidade = dados_raca.get("treinabilidade", 0)
+        self.popularidade = dados_raca.get("popularidade", 0)
+        self.link = dados_raca.get("link", "")
 
     """Lê o CSV de raças de cães e devolve uma lista de dicionários."""
     racas = []
