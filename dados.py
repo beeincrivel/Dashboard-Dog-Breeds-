@@ -119,7 +119,7 @@ def encontrar_mais_popular(racas):
     
     mais_popular = validas[0]
     for raca in validas:
-        if raca["popularidade"] < mais_popular["popularidade"]:
+        if _obter_campo(raca, "popularidade", 0) < _obter_campo(mais_popular, "popularidade", 0):
             mais_popular = raca
     return mais_popular
 
