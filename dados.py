@@ -155,7 +155,8 @@ def salvar_favorito(raca):
           
     favoritos = carregar_favoritos()
 
-    if raca["raca"] in favoritos:
+
+    if nome_raca in favoritos:
         return False
 
     arquivo_novo = (
@@ -170,7 +171,7 @@ def salvar_favorito(raca):
             escritor.writeheader()
 
         escritor.writerow({
-            "raca": raca["raca"],
+            "raca": nome_raca,
             "status": "Quero conhecer",
             "comentario": ""
         })
