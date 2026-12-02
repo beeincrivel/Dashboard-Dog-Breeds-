@@ -22,6 +22,9 @@ class Racacao:
         self.popularidade = dados_raca.get("popularidade", 0)
         self.link = dados_raca.get("link", "")
 
+     def faixa_energia(self):
+          return classificar_energia(self.energia)
+
     """Lê o CSV de raças de cães e devolve uma lista de dicionários."""
     racas = []
     try:
