@@ -36,6 +36,12 @@ class Racacao:
      def __str__(self):
           return f"{self.raca} ({self.tipo_pelo}, energia {self.energia}/5)"
 
+def _obter_campo(raca, chave, padrao=None):
+    """Lê um campo de um dicionário ou de um objeto RacaCao."""
+    if isinstance(raca, RacaCao):
+        return getattr(raca, chave, padrao)
+    return raca.get(chave, padrao)
+
     """Lê o CSV de raças de cães e devolve uma lista de dicionários."""
     racas = []
     try:
