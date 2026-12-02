@@ -25,6 +25,14 @@ class Racacao:
      def faixa_energia(self):
           return classificar_energia(self.energia)
 
+     def resumo_comparacao(self):
+          ranking = f"#{self.popularidade}" if self.popularidade > 0 else "N/A"
+          return (
+               f"Pelo: {self.tipo_pelo} ({self.comprimento_pelo}) | "
+               f"Energia: {self.energia}/5 ({self.faixa_energia()}) | "
+               f"Popularidade: {ranking}"
+          )
+
     """Lê o CSV de raças de cães e devolve uma lista de dicionários."""
     racas = []
     try:
